@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.project.mapper.LogMapper">
+
+    <!-- 日志实体映射 -->
+    <resultMap id="BaseResultMap" type="com.project.entity.Log">
+        <id property="id" column="id" />
+        <result property="operator" column="operator" />
+        <result property="createDate" column="create_date" />
+        <result property="description" column="description" />
+        <result property="content" column="content" />
+        <result property="methodName" column="method_name" />
+        <result property="ip" column="ip" />
+        <result property="params" column="params" />
+        <result property="result" column="result" />
+        <result property="costTime" column="cost_time" />
+    </resultMap>
+
+    <!-- 插入操作日志 -->
+    <insert id="insertLog">
+        INSERT INTO log_aspect
+            (id, operator, create_date, description, content, method_name, ip, params, result, cost_time)
+        VALUES (
+            #{log.id},
+            #{log.operator},
+            #{log.createDate},
+            #{log.description},
+            #{log.content},
+            #{log.methodName},
+            #{log.ip},
+            #{log.params},
+            #{log.result},
+            #{log.costTime}
+        )
+    </insert>
+
+</mapper>
